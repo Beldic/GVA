@@ -1,0 +1,189 @@
+/* La escena tiene su propio espacio de perspectiva. Ninguna regla de la
+   calle cambia los tamaños del visor, las fichas ni las obras. */
+.calle {
+    position: relative;
+    isolation: isolate;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    background: #d3b393 url(puerta.webp) 60% center / cover no-repeat;
+    color: #fffaf0;
+    --tinta: #102949;
+    --marfil: #fff9eb;
+}
+.calle--sala { position: fixed; inset: 0; z-index: 31; }
+.calle[hidden], .calle:not(.en-pie) :is(.calle-vista,.calle-andar,.calle-audio) { display:none; }
+.calle.en-pie { background: #fbf3de; }
+.calle--sala.en-pie { background: transparent; }
+.calle-vista {
+    position:absolute; inset:0;
+    --camara:perspective(var(--f)) translate3d(var(--x),0,var(--z));
+    touch-action: pan-y;
+    user-select:none;
+}
+.calle-mundo {
+    position:absolute; left:50%; top:50%;
+    width:0; height:0;
+}
+.calle-mundo > div { position:absolute; transform-origin:0 0; }
+/* Las cuatro partes de la fachada comparten textura. El hueco entre
+   las jambas deja ver el interior sin recortar planos 3D con clip-path. */
+.calle-frente {
+    background: url(puerta.webp) calc(-1px * var(--u)) calc(-1px * var(--v)) / 1672px 941px no-repeat;
+    transform:var(--camara) translate3d(calc((var(--u) - 836) * 1px), calc((var(--v) - 465) * 1px), -1020px);
+}
+.jamba-izq { --u:399; --v:0; width:365px; height:941px; }
+.jamba-der { --u:1225; --v:0; width:447px; height:941px; }
+.dintel { --u:762; --v:0; width:465px; height:161px; }
+.escalon { --u:762; --v:795; width:465px; height:146px; }
+.calle-lateral {
+    width:948px; height:872px;
+    background:url(barrio.webp) 100% 0 / 201% 201%;
+    transform:var(--camara) translate3d(-727px,-455px,-78px) rotateY(90deg);
+    filter:brightness(.85) saturate(.86);
+}
+.calle-azulejo {
+    width:319px; height:121px; display:grid; place-items:center;
+    transform:var(--camara) translate3d(491px,-184px,-1018px) rotateZ(-1.6deg);
+    background:linear-gradient(112deg,#ddccbf,#fff8e9 42%,#eee2d4 72%,#fcf5e5);
+    border:4px double #152958;
+    outline:4px solid #e8dfd3; border-radius:4px;
+    box-shadow:1px 5px 10px 4px #21170d80;
+    color:#142857;
+    font:italic 51px/1 Georgia,serif;
+    text-shadow:0 1px white;
+    cursor:pointer;
+}
+.calle-azulejo::before {
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(90deg,transparent 0 99px,#83624e36 99px 100px,white 101px);
+}
+.calle-hoja {
+    width:234px; height:642px;
+    background:#133b72 url(puerta.webp) -763px -157px / 1672px 941px;
+    box-shadow: inset 0 0 13px #061225ae;
+    border-right: 3px solid #081832;
+}
+.hoja-izq { transform:var(--camara) translate3d(-75px,-308px,-1022px) rotateY(var(--abrir,0deg)); }
+.hoja-der { transform:var(--camara) translate3d(392px,-308px,-1022px) rotateY(calc(180deg - var(--abrir,0deg))); }
+.calle-umbral {
+    width:480px; height:660px;
+    transform:var(--camara) translate3d(-74px,-315px,-1015px);
+    cursor:pointer;
+}
+.calle-casa {
+    --inicio:calc(-1019px - var(--casa) * 880px);
+    width:882px; height:872px;
+    background-image:url(barrio.webp);
+    background-size:201% 201%;
+    background-position:0 0;
+    box-shadow: inset 0 -12px 18px -8px #2c1f1680;
+}
+.casa-b { background-position:100% 0; }
+.calle-izq {
+    transform:var(--camara) translate3d(-727px,-455px,var(--inicio)) rotateY(90deg);
+    filter:brightness(.85) saturate(.86);
+}
+.calle-der { transform:var(--camara) translate3d(-432px,-455px,var(--inicio)) rotateY(90deg); }
+
+.calle-suelo {
+    width:3600px; height:4180px;
+    transform:var(--camara) translate3d(-1800px,415px,-1px) rotateX(-90deg);
+    background:linear-gradient(90deg,#17263e2b 40%,transparent 55%),url(piedra.webp) repeat 0 0 / 510px 510px;
+}
+.calle-playa {
+    width:2100px; height:1500px;
+    background: url(barrio.webp) 100% 100% / 201% 201%;
+    transform:var(--camara) translate3d(-1630px,-760px,-4760px);
+    mask-image: linear-gradient(transparent, black 27%);
+    -webkit-mask-image: linear-gradient(transparent, black 27%);
+}
+.calle-cabecera, .calle-pie {
+    position:absolute; left:0; right:0; display:flex; align-items:center;
+    pointer-events:none; padding:clamp(20px,3.8vw,60px);
+}
+.calle-cabecera {
+    top:0; justify-content:space-between;
+    padding-top:max(24px,env(safe-area-inset-top),3vw); padding-bottom:84px;
+    background:linear-gradient(to bottom,#0d182e82,transparent);
+}
+.calle-marca {
+    display:flex; gap:13px; align-items:center;
+    font:normal clamp(23px,2.1vw,36px)/1 Georgia,serif;
+    letter-spacing:-.035em; text-shadow:0 2px 10px #02102f99;
+}
+.calle-marca small {
+    display:block; font:500 10px/1.1 var(--font-display);
+    text-transform:uppercase; letter-spacing:.28em; margin-top:.56em;
+}
+.calle svg { fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+.calle-marca svg { filter:drop-shadow(0 2px 6px #0914277a); }
+.calle-pie {
+    bottom:0; justify-content:center;
+    padding-top:70px; padding-bottom:max(30px,env(safe-area-inset-bottom),4vh);
+    background:linear-gradient(to top,#08153082,transparent);
+}
+.calle-mandos, .calle-opciones { display:flex; align-items:center; gap:12px; }
+.calle button, .calle a {
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    border:1px solid #ffffff85; color:inherit; background:#091e39c9;
+    border-radius:40px; font:500 15px/1.25 var(--font-display);
+    cursor:pointer; padding:15px 24px; text-decoration:none; pointer-events:auto;
+    box-shadow:0 4px 20px #06193224;
+    backdrop-filter:blur(10px);
+    transition:background .2s, color .2s;
+}
+.calle .calle-entrar { background:var(--marfil); color:var(--tinta); border-color:var(--marfil); }
+.calle .calle-audio { width:46px; height:46px; padding:0; }
+.calle .calle-2d { padding:12px 20px; font-size:14px; }
+.calle :is(a,button):hover { background:#173968; color:white; }
+.calle :is(a,button):focus-visible { outline:3px solid white; outline-offset:4px; box-shadow:0 0 0 6px var(--tinta); }
+.calle-audio[aria-pressed=false] .con-voz, .calle-audio[aria-pressed=true] .sin-voz { display:none; }
+.calle.cruzando :is(.calle-cabecera,.calle-pie) { opacity:0; transition:opacity .3s; }
+.calle.cruzando { pointer-events:none; }
+.calle.cruzando :is(a,button) { pointer-events:none; }
+@media (max-width:620px) {
+    .calle-cabecera { padding-inline:16px; }
+    .calle-marca { font-size:22px; gap:8px; }
+    .calle-marca small { font-size:9px; letter-spacing:.2em; }
+    .calle-marca svg { width:34px; }
+    .calle-mandos,.calle-opciones { gap:8px; }
+    .calle button,.calle a { font-size:13px; padding:13px 12px; gap:6px; }
+    .calle .calle-2d { padding:10px 12px; font-size:13px; }
+    .calle .calle-audio { width:40px; height:40px; }
+    .calle-pie { padding-inline:8px; }
+    .calle-entrar, .calle-andar { text-align:center; }
+}
+@media (max-width:400px) {
+    .calle-mandos svg,.calle-marca svg { display:none; }
+    .calle button,.calle a { padding-inline:12px; }
+}
+@media (max-width:355px) {
+    .calle .calle-2d { padding-inline:8px; }
+    .calle-marca { font-size:19px; }
+    .calle-marca small { font-size:8px; }
+    .calle-mandos :is(a,button) { padding-inline:9px; font-size:12px; }
+}
+@media (max-height:480px) {
+    .calle-cabecera { padding-top:12px; padding-bottom:30px; }
+    .calle-pie { padding-bottom:12px; padding-top:30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .calle * { transition:none !important; }
+}
+.calle-fondo, .calle-interior { position:absolute; inset:0; }
+.calle-fondo {
+    background:linear-gradient(to bottom,#8bc1ed,#ffefd6 51%,#e0c099);
+    overflow:hidden;
+}
+.calle-interior {
+    background:radial-gradient(closest-side, #193e64, var(--color-deep));
+    display:grid; place-items:center;
+}
+.calle-interior img { width:60px; height:auto; }
+.abriendo .calle-fondo { clip-path:inset(0 var(--recorte) 0 0); }
+.calle-suelo,.calle-playa,.calle-casa,.calle-lateral { cursor:pointer; }
+.portal-page .portal { min-height:100vh; min-height:100dvh; outline:none; }
+.portal-page .portal-glow { pointer-events:none; }
+.portal-page .portal-grid:has(> :only-child) { grid-template-columns:minmax(0,380px); justify-content:center; }

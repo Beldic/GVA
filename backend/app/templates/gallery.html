@@ -1,10 +1,14 @@
 {% extends "base.html" %}
 
+{% set muestra = datos and datos.exposicion.slug == 'arteterapia' %}
 {% block title %}{{ (datos.exposicion.titulo ~ ' — ' ~ datos.sala.nombre) if datos else 'Plataforma de Exposiciones Virtuales' }}{% endblock %}
 
 {% block meta %}{% if og %}{% include "_og_expo.html" %}{% endif %}{% endblock %}
 
 {% block head %}
+{% if muestra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='marbella/calle.css', v=1) }}">
+{% endif %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/door.css') }}">
 {% endblock %}
@@ -12,7 +16,7 @@
 {% block body_class %}gallery-page{% endblock %}
 
 {% block content %}
-<canvas id="renderCanvas" touch-action="none"></canvas>
+<canvas id="renderCanvas" touch-action="none"{% if muestra %} tabindex="-1"{% endif %}></canvas>
 
 <div id="hud-top" class="hud hud-top">
     {# El gestor sale de vuelta a su panel; el visitante, al portal. La
@@ -70,6 +74,7 @@
 {% endif %}
 
 {% if datos %}
+{% if muestra %}{% include "_marbella.html" %}{% endif %}
 {# Puerta: transición cinematográfica de entrada y de salida de la galería #}
 <div id="door-layer" class="door-page door-transition">
     <div class="door-glow" aria-hidden="true"></div>
@@ -183,14 +188,14 @@
 {% if datos %}
 <script id="gallery-data" type="application/json">{{ datos|tojson }}</script>
 <script src="https://cdn.babylonjs.com/babylon.js"></script>
-<script type="module" src="{{ url_for('static', filename='js/gallery/main.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/gallery/main.js', v=9) }}"></script>
 <script>
 (function () {
-    // Hilo musical: lo arranca la ventana de instrucciones (main.js) según
-    // la casilla del visitante — ese clic es el gesto que exige el navegador
-    // para reproducir con sonido. El botón ♪ del HUD lo silencia/reanuda.
+    // En ArteterapIA el gesto de abrir la puerta habilita el audio.
+    // En las demás muestras se mantiene el comienzo en las instrucciones.
     const audio = document.getElementById("hilo-musical");
     const btn = document.getElementById("musica-btn");
+    const casilla = document.getElementById("chk-musica");
     if (!audio || !btn) return;
 
     audio.volume = 0.35;
@@ -198,6 +203,7 @@
     function pintar() {
         const sonando = !audio.paused;
         btn.classList.toggle("hud-musica--off", !sonando);
+        if (!btn.hidden && casilla) casilla.checked = sonando;
         const titulo = sonando ? "Silenciar la música" : "Reanudar la música";
         btn.title = titulo;
         btn.setAttribute("aria-label", titulo);
@@ -206,10 +212,15 @@
     window.__hiloMusical = {
         iniciar(activar) {
             btn.hidden = false;
-            if (activar) audio.play().catch(() => { /* quedará el botón ♪ */ });
+            if (activar) audio.play().catch(pintar);
+            else audio.pause();
             pintar();
         },
     };
+
+    if (casilla) casilla.addEventListener("change", () => {
+        if (!btn.hidden) window.__hiloMusical.iniciar(casilla.checked);
+    });
 
     function alternar() {
         if (audio.paused) audio.play().catch(() => {});
