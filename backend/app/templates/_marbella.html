@@ -1,0 +1,69 @@
+{# El paseo es opcional. En el portal, el catálogo sigue en el documento.
+   En la exposición, la sala que se ve por el hueco es el visor original. #}
+<section id="marbella" class="calle{% if muestra %} calle--sala{% endif %}"
+         aria-label="Entrada por el barrio de pescadores de Marbella" {% if muestra %}hidden{% endif %}>
+    <div class="calle-vista" aria-hidden="true">
+        {% if not muestra %}<div class="calle-interior"><img src="{{ url_for('static', filename='img/logoF-256.png') }}" alt=""></div>{% endif %}
+        <div class="calle-fondo">
+            <div class="calle-mundo">
+                <div class="calle-playa"></div>
+                <div class="calle-suelo"></div>
+                {% for lado in ['izq', 'der'] %}
+                {% for casa in range(3) %}
+                <div class="calle-casa calle-{{ lado }} casa-{{ loop.cycle('a','b') if lado == 'izq' else loop.cycle('b','a') }}"
+                     style="--casa:{{ casa }}"></div>
+                {% endfor %}
+                {% endfor %}
+                <div class="calle-lateral"></div>
+            </div>
+        </div>
+        <div class="calle-mundo calle-fachada">
+            <div class="calle-frente jamba-izq"></div>
+            <div class="calle-frente jamba-der"></div>
+            <div class="calle-frente dintel"></div>
+            <div class="calle-frente escalon"></div>
+
+            {% if not muestra %}
+            <div class="calle-azulejo">Exposiciones</div>
+            {% endif %}
+            <div class="calle-hoja hoja-izq"></div>
+            <div class="calle-hoja hoja-der"></div>
+            <div class="calle-umbral" data-puerta></div>
+        </div>
+    </div>
+    <div class="calle-cabecera">
+        <div class="calle-marca">
+            <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
+                <path d="M5 30V23a19 19 0 0 1 38 0v7M15 27a9 9 0 0 1 18 0M24 10v4M12 15l3 3m21-3-3 3M5 29c9-7 11 7 19 0s11 7 19 0M6 36c9-7 10 7 18 0s10 7 18 0M13 42q5 4 11 0t11 0"/>
+            </svg>
+            <div>{{ datos.exposicion.titulo if muestra else 'Galería Virtual' }}
+                <small>Marbella{% if muestra %} · {{ datos.sala.nombre }}{% endif %}</small>
+            </div>
+        </div>
+        <div class="calle-opciones">
+            {% if muestra %}<a class="calle-2d" href="{{ url_for('main.gallery', slug=datos.exposicion.slug, modo='2d') }}">Ver en 2D</a>{% endif %}
+            <button type="button" class="calle-audio" aria-label="Sonido de la visita" aria-pressed="true" title="Silenciar sonido">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+                    <path class="con-voz" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+                    <path class="sin-voz" d="m16 10 5 5m0-5-5 5"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+    <div class="calle-pie">
+        <div class="calle-mandos">
+            <button type="button" class="calle-andar" title="Pasear con las flechas o con W y S">
+                <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                    <path d="M2 9q2.5 2.5 5 0t5 0 5 0 5 0M2 14q2.5 2.5 5 0t5 0 5 0 5 0M2 19q2.5 2.5 5 0t5 0 5 0 5 0"/>
+                </svg>
+                <span>Pasear hasta el mar</span>
+            </button>
+            <a class="calle-entrar" data-puerta href="{{ url_for('main.gallery', slug=datos.exposicion.slug, modo='2d') if muestra else '#exposiciones' }}">
+                {{ 'Entrar en la sala' if muestra else 'Ver exposiciones' }}
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </a>
+        </div>
+    </div>
+    <audio class="calle-mar" preload="none" src="{{ url_for('static', filename='marbella/mar.mp3') }}" loop></audio>
+</section>
