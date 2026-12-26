@@ -81,7 +81,7 @@ html:not(.escritorio) .texto-3d { display: none; }
     top: 16.6844%;
     width: 34.5481%;
     height: 68.5441%;
-    background: url(../img/logoF-256.png) center / 35% auto no-repeat,
+    background: url(../img/sol-y-olas.svg) center / 35% auto no-repeat,
                 radial-gradient(ellipse, #21507d, #0a203d 70%, #071326);
     overflow: hidden;
 }

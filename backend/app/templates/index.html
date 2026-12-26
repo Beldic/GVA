@@ -3,15 +3,35 @@
 {% block title %}Galería Virtual Costa del Sol — Exposiciones abiertas{% endblock %}
 
 {% block meta %}
-{{ super() }}
-<link rel="canonical" href="{{ url_for('main.index', _external=True) }}">
-<meta property="og:url" content="{{ url_for('main.index', _external=True) }}">
+{% set titulo = 'Galería Virtual Costa del Sol' %}
+{% set descripcion = 'Abre la puerta de la calle Dulcinea y descubre exposiciones de arte en 2D y visitas en 3D desde el ordenador.' %}
+{% set inicio = url_for('main.index', _external=True) %}
+{% set imagen = url_for('static', filename='img/galeria-virtual-costa-del-sol.jpg', _external=True) %}
+{% set alternativa = 'El sol y las olas de Galería Virtual Costa del Sol junto a la puerta azul y la buganvilla de la calle Dulcinea.' %}
+<link rel="canonical" href="{{ inicio }}">
+<meta name="description" content="{{ descripcion }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Galería Virtual">
+<meta property="og:url" content="{{ inicio }}">
+<meta property="og:title" content="{{ titulo }}">
+<meta property="og:description" content="{{ descripcion }}">
+<meta property="og:image" content="{{ imagen }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ alternativa }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ titulo }}">
+<meta name="twitter:description" content="{{ descripcion }}">
+<meta name="twitter:image" content="{{ imagen }}">
+<meta name="twitter:image:alt" content="{{ alternativa }}">
 {% endblock %}
 
 {% block head %}
 {% include "_dispositivo.html" %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/portal.css', v=4) }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/fachada.css', v=1) }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/fachada.css', v=2) }}">
 {% endblock %}
 
 {% block body_class %}portal-page{% endblock %}
@@ -28,7 +48,7 @@
     </a>
     <header class="portal-hero">
         <span class="portal-emblem" aria-hidden="true">
-            <img src="{{ url_for('static', filename='img/logoF-256.png') }}" alt="">
+            <img src="{{ url_for('static', filename='img/sol-y-olas.svg') }}" alt="">
         </span>
         <p class="portal-eyebrow">Galería Virtual</p>
         <h1 class="portal-title">Exposiciones abiertas</h1>
@@ -55,7 +75,7 @@
                     <img class="gcard-cover-logo" src="{{ g.portada }}" alt="{{ g.organizador }}" loading="lazy">
                     {% elif not foto %}
                     <span class="gcard-cover-emblem" aria-hidden="true">
-                        <img src="{{ url_for('static', filename='img/logoF-256.png') }}" alt="" loading="lazy">
+                        <img src="{{ url_for('static', filename='img/sol-y-olas.svg') }}" alt="" loading="lazy">
                     </span>
                     {% endif %}
                     {% if g.apertura == 'abierta' %}
