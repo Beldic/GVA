@@ -25,6 +25,15 @@
 .flores-noche { opacity: .19; }
 .sombra-reja { opacity: .065; }
 
+/* El separador comparte los bordes de la cuadrícula, también al redimensionar. */
+.g2d-hero { border-bottom: 0; }
+.g2d-cuerpo::before {
+    content: "";
+    display: block;
+    height: 1px;
+    background: rgba(125, 211, 252, .14);
+}
+
 /* La máscara se desvanece antes de la columna de lectura. */
 .ficha-page { --margen: calc(50vw - 365px); }
 .g2d-page { --margen: calc(50vw - 524px); }
