@@ -126,6 +126,7 @@
     {% include "_marbella.html" %}
 </template>
 {% include "_fachada.html" %}
+<audio id="bisagra" preload="none" src="{{ url_for('static', filename='marbella/bisagra.mp3') }}"></audio>
 <script>
     const plantilla = document.getElementById('paseo-pc');
     if (document.documentElement.classList.contains('escritorio')) {
@@ -138,6 +139,29 @@
 
 {% block scripts %}
 <script>
+    // Las dos portadas añaden «abriendo» justo cuando se mueven las hojas,
+    // incluso si antes hay que volver del mar. La sala 3D es independiente.
+    (function () {
+        const entrada = document.querySelector('#entrada .fachada, #entrada .calle');
+        const bisagra = document.getElementById('bisagra');
+        const reducir = matchMedia('(prefers-reduced-motion: reduce)');
+        const apertura = new MutationObserver(function () {
+            if (!entrada.classList.contains('abriendo') || reducir.matches || document.hidden) {
+                bisagra.pause();
+                return;
+            }
+            try { if (sessionStorage.getItem('marbella-mudo') === '1') return; } catch {}
+            bisagra.currentTime = 0;
+            const inicio = bisagra.play();
+            if (inicio) inicio.catch(function () {});
+        });
+        apertura.observe(entrada, { attributes: true, attributeFilter: ['class'] });
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) bisagra.pause();
+        });
+        window.addEventListener('pagehide', function () { bisagra.pause(); });
+    })();
+
     // Las tablets antiguas pueden abrir la puerta sin soporte de módulos.
     if (document.querySelector('.fachada')) {
         const inicio = document.createElement('script');

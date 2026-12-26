@@ -1,0 +1,61 @@
+/* El mismo dibujo del catálogo en los márgenes de ArteterapIA. */
+.ficha-page, .g2d-page {
+    position: relative;
+    isolation: isolate;
+}
+
+.portal-patio {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+.noche-lado {
+    position: absolute;
+    top: 0;
+    width: clamp(200px, 31vw, 460px);
+}
+.noche-lado svg { display: block; width: 100%; height: auto; }
+.izq { left: 0; }
+.der { right: 0; transform: scaleX(-1); }
+.luna { opacity: .43; }
+.flores-noche { opacity: .19; }
+.sombra-reja { opacity: .065; }
+
+/* La máscara se desvanece antes de la columna de lectura. */
+.ficha-page { --margen: calc(50vw - 365px); }
+.g2d-page { --margen: calc(50vw - 524px); }
+.noche-lado {
+    --velo: linear-gradient(to right, black 0, black calc(var(--margen) - 72px), transparent var(--margen));
+    -webkit-mask-image: var(--velo);
+    mask-image: var(--velo);
+}
+
+/* Al reducirse los márgenes, enmarcar solo la cabecera. */
+@media (max-width: 1499px) {
+    .g2d-page .portal-patio {
+        position: absolute;
+        height: 245px;
+        -webkit-mask-image: linear-gradient(black 52%, transparent);
+        mask-image: linear-gradient(black 52%, transparent);
+    }
+    .g2d-page { --margen: 34vw; }
+}
+@media (max-width: 1120px) {
+    .ficha-page .portal-patio {
+        position: absolute;
+        height: 355px;
+        -webkit-mask-image: linear-gradient(black 60%, transparent);
+        mask-image: linear-gradient(black 60%, transparent);
+    }
+    .ficha-page { --margen: 34vw; }
+}
+@media (max-width: 640px) {
+    .izq { left: -32px; }
+    .der { right: -40px; }
+    .ficha-page .izq { top: 44px; }
+    .g2d-page .portal-patio { height: 200px; }
+}
