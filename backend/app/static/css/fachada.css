@@ -1,0 +1,159 @@
+/* En el portal solo se monta una entrada. Con JS desactivado se conserva
+   el enlace de la fachada al catálogo. */
+html:not(.escritorio) { scroll-behavior: auto; }
+.escritorio .fachada, .escritorio .texto-2d,
+html:not(.escritorio) .texto-3d { display: none; }
+
+.fachada {
+    --separacion: 30px;
+    --separacion: clamp(24px, 5vh, 60px);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--separacion);
+    padding: max(25px, env(safe-area-inset-top)) 0 max(25px, env(safe-area-inset-bottom));
+    min-height: 100vh;
+    min-height: 100svh;
+    background: radial-gradient(ellipse at 50% 40%, #214872, #102d51 58%, #081c37);
+    color: #fff9eb;
+}
+.fachada-marca {
+    display: flex;
+    align-items: center;
+    gap: .45em;
+    font: 29px/1 Georgia, serif;
+    font-size: clamp(29px, 5vw, 42px);
+    letter-spacing: -.035em;
+}
+.fachada-marca svg {
+    width: 1.6em;
+    height: 1.6em;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+}
+.fachada-marca small {
+    display: block;
+    margin-top: .6em;
+    text-transform: uppercase;
+    letter-spacing: .29em;
+    font: 600 .35em/1.1 var(--font-display);
+    font-size: max(10px, .35em);
+    color: #b7dcf3;
+}
+.fachada-acceso {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--separacion);
+    text-decoration: none;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+.fachada-foto {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    width: 100%;
+    max-width: min(100%, 94vh, 1100px);
+    box-shadow: 0 10px 38px #03142b66;
+    /* Recorte horizontal del original de 1672 × 941, desde x=300. */
+    background: #e8d2ba url(../marbella/entrada.webp) right center / auto 100% no-repeat;
+}
+.fachada-placas {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: Georgia, serif;
+    color: #162f68;
+    fill: currentColor;
+}
+.fachada-hueco {
+    position: absolute;
+    /* Hueco de 474 × 645 en (762, 157) de la foto original. */
+    left: 33.6735%;
+    top: 16.6844%;
+    width: 34.5481%;
+    height: 68.5441%;
+    background: url(../img/logoF-256.png) center / 35% auto no-repeat,
+                radial-gradient(ellipse, #21507d, #0a203d 70%, #071326);
+    overflow: hidden;
+}
+.fachada-hoja {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 50.2%;
+    background: #123766 url(../marbella/entrada.webp) 53.1% 53% / 703% 146%;
+    box-shadow: inset -2px 0 4px #031632b3, inset 0 0 12px #02102666;
+    transform-origin: left center;
+    transition: transform .86s cubic-bezier(.42, 0, .15, 1);
+}
+.fachada-derecha {
+    left: auto;
+    right: 0;
+    transform-origin: center;
+    transform: scaleX(-1);
+}
+.abriendo .fachada-hoja { transform: scaleX(.065); }
+.abriendo .fachada-derecha { transform: translateX(46.75%) scaleX(-.065); }
+.fachada.abriendo { opacity: 0; transition: opacity .22s ease-in .76s; }
+.fachada-entrar {
+    display: inline-flex;
+    align-items: center;
+    gap: .75em;
+    border-radius: 40px;
+    padding: 14px 25px;
+    color: #102949;
+    background: #fff9eb;
+    font: 500 16px/1.25 var(--font-display);
+}
+.fachada-entrar span { font-size: 1.25em; line-height: 1; }
+.fachada-acceso:focus-visible .fachada-entrar { outline: 3px solid white; outline-offset: 5px; }
+@media (orientation: landscape) {
+    .fachada {
+        padding: 0;
+        margin: 0 auto;
+        width: min(100%, 145.8vh);
+        width: min(100%, 145.8svh);
+        background: none;
+    }
+    .fachada-foto { max-width: none; }
+    .fachada-marca, .fachada-entrar {
+        position: absolute;
+        z-index: 1;
+    }
+    .fachada-marca {
+        pointer-events: none;
+        font-size: clamp(20px, 4.7vh, 36px);
+        top: 12px;
+        left: 18px;
+        top: max(12px, env(safe-area-inset-top), (100svh - 68.6vw) / 2 + 12px);
+        left: max(18px, env(safe-area-inset-left));
+        text-shadow: 0 1px 5px #071425;
+    }
+    .fachada-entrar {
+        bottom: 14px;
+        bottom: max(14px, env(safe-area-inset-bottom), (100svh - 68.6vw) / 2 + 14px);
+        right: 18px;
+        right: max(18px, env(safe-area-inset-right));
+        padding: 12px 19px;
+        font-size: 14px;
+    }
+    .fachada-foto::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(162deg, #07152dda, transparent 31%);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fachada-hoja, .fachada.abriendo { transition: none; }
+}

@@ -28,6 +28,9 @@
 }
 
 .portal {
+    min-height: 100vh;
+    min-height: 100dvh;
+    outline: none;
     position: relative;
     z-index: 1;
     max-width: 1160px;
@@ -85,6 +88,11 @@
     color: var(--color-mist);
     font-size: clamp(1rem, 2.2vw, 1.12rem);
     font-weight: 300;
+}
+
+.portal-page .portal-grid:has(> :only-child) {
+    grid-template-columns: minmax(0, 380px);
+    justify-content: center;
 }
 
 /* ---- Rejilla de cards ---------------------------------------------------- */

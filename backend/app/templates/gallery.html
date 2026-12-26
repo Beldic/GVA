@@ -6,6 +6,17 @@
 {% block meta %}{% if og %}{% include "_og_expo.html" %}{% endif %}{% endblock %}
 
 {% block head %}
+{% include "_dispositivo.html" %}
+{% if datos %}
+<script>
+    // Las URLs compartidas también pasan por el control de acceso de la sala.
+    if (!document.documentElement.classList.contains('escritorio')) {
+        const destino = new URL(location.href);
+        destino.searchParams.set('modo', '2d');
+        if (destino.href !== location.href) location.replace(destino.href);
+    }
+</script>
+{% endif %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">
 {% if muestra %}
 <link rel="stylesheet" href="{{ url_for('static', filename='marbella/calle.css', v=2) }}">
@@ -17,6 +28,9 @@
 {% block body_class %}gallery-page{% endblock %}
 
 {% block content %}
+{% if datos %}
+<template id="sala-escritorio">
+{% endif %}
 <canvas id="renderCanvas" touch-action="none"{% if muestra %} tabindex="-1"{% endif %}></canvas>
 
 <div id="hud-top" class="hud hud-top">
@@ -159,21 +173,17 @@
     </div>
 </div>
 
-{# Aviso en dispositivos táctiles: el recorrido 3D necesita teclado y ratón #}
-<div id="solo-escritorio" class="overlay is-hidden solo-escritorio">
-    <div class="overlay-card">
-        <span class="badge-2d" aria-hidden="true">2D</span>
-        <p class="overlay-eyebrow">{{ datos.exposicion.titulo }}</p>
-        <h2 class="overlay-title">Estás en un móvil</h2>
-        <p class="overlay-text">
-            En el móvil esta exposición se ve en <strong>modo 2D</strong>:
-            las obras de la sala en su orden de recorrido, con ficha de cada
-            una. Para el recorrido 3D completo, ábrela desde un ordenador.
-        </p>
-        <a href="{{ url_for('main.gallery', slug=datos.exposicion.slug, modo='2d') }}" class="overlay-btn">Ver en 2D</a>
-        <a href="{{ url_for('main.index') }}" class="overlay-exit">Volver al portal</a>
-    </div>
+</template>
+<div id="acceso-2d" class="overlay">
+    <a class="overlay-btn" href="{{ url_for('main.gallery', slug=datos.exposicion.slug, modo='2d') }}">Ver en 2D</a>
 </div>
+<script>
+    const sala = document.getElementById('sala-escritorio');
+    if (document.documentElement.classList.contains('escritorio')) {
+        document.getElementById('acceso-2d').replaceWith(sala.content);
+    }
+    sala.remove();
+</script>
 {% else %}
 <div id="overlay" class="overlay">
     <div class="overlay-card">
@@ -192,8 +202,15 @@
 {% block scripts %}
 {% if datos %}
 <script id="gallery-data" type="application/json">{{ datos|tojson }}</script>
-<script src="https://cdn.babylonjs.com/babylon.js"></script>
-<script type="module" src="{{ url_for('static', filename='js/gallery/main.js', v=10) }}"></script>
+<script type="module">
+    if (document.documentElement.classList.contains('escritorio')) {
+        // main.js conserva la alternativa 2D si no hay WebGL o falla la CDN.
+        const motor = document.createElement('script');
+        motor.onload = motor.onerror = () => import("{{ url_for('static', filename='js/gallery/main.js', v=11) }}");
+        motor.src = 'https://cdn.babylonjs.com/babylon.js';
+        document.head.appendChild(motor);
+    }
+</script>
 <script>
 (function () {
     // En ArteterapIA el gesto de abrir la puerta habilita el audio.

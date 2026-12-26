@@ -6,6 +6,7 @@
 {% block meta %}{% include "_og_expo.html" %}{% endblock %}
 
 {% block head %}
+{% include "_dispositivo.html" %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/ficha.css') }}">
 {% endblock %}
 
@@ -47,8 +48,14 @@
     </header>
 
     <div class="ficha-acciones">
-        <a class="ficha-btn" href="{{ url_for('main.gallery', slug=expo.slug) }}">Entrar en 3D</a>
-        <a class="ficha-btn ficha-btn--suave" href="{{ url_for('main.gallery', slug=expo.slug, modo='2d') }}">Ver en 2D</a>
+        <a class="ficha-btn" id="visita-3d" hidden href="{{ url_for('main.gallery', slug=expo.slug) }}">Entrar en 3D</a>
+        <a class="ficha-btn" id="visita-2d" href="{{ url_for('main.gallery', slug=expo.slug, modo='2d') }}">Ver en 2D</a>
+        <script>
+            if (document.documentElement.classList.contains('escritorio')) {
+                document.getElementById('visita-3d').hidden = false;
+                document.getElementById('visita-2d').classList.add('ficha-btn--suave');
+            }
+        </script>
     </div>
 
     {% if expo.descripcion %}

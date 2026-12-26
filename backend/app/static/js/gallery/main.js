@@ -2,7 +2,7 @@ import { createScene } from "./scene.js?v=4";
 
 // Marca de build: sirve para comprobar en la consola del navegador que se está
 // cargando la versión NUEVA del visor y no una cacheada. Súbela al desplegar.
-console.log("[gallery] visor build v10");
+console.log("[gallery] visor build v11");
 
 const calle = document.getElementById("marbella");
 const canvas = document.getElementById("renderCanvas");
@@ -29,35 +29,12 @@ function leerDatos() {
 }
 
 const datos = leerDatos();
-const soloEscritorio = document.getElementById("solo-escritorio");
-
-// El recorrido 3D usa teclado + ratón (pointer lock). Detectamos móvil/tablet
-// por el puntero PRINCIPAL (pointer: coarse = táctil): muchos Android declaran
-// además un puntero fino (S-Pen, ratón Bluetooth emparejado) y con
-// any-pointer:fine se colaban al 3D. Un portátil táctil no entra aquí porque
-// su puntero principal sigue siendo el ratón (fine).
-function esSoloTactil() {
-    try {
-        return (
-            window.matchMedia("(pointer: coarse)").matches ||
-            !window.matchMedia("(any-pointer: fine)").matches
-        );
-    } catch (e) {
-        return false;
-    }
-}
 
 async function cargarPaseo() {
     return (await import("../../marbella/calle.js?v=2")).paseo;
 }
 
-if (esSoloTactil()) {
-    // El aviso ofrece el enlace real al modo 2D (?modo=2d).
-    if (calle) calle.hidden = true;
-    if (doorLayer) doorLayer.classList.add("is-gone");
-    if (resume) resume.classList.add("is-hidden");
-    if (soloEscritorio) soloEscritorio.classList.remove("is-hidden");
-} else if (calle && (typeof BABYLON === "undefined" || !BABYLON.Engine.isSupported())) {
+if (calle && (typeof BABYLON === "undefined" || !BABYLON.Engine.isSupported())) {
     // El exterior solo necesita CSS y lienzos 2D. La puerta sigue dando
     // acceso a las obras incluso cuando el navegador no ofrece WebGL.
     const enlace = calle.querySelector(".calle-entrar");

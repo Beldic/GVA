@@ -1,0 +1,14 @@
+{# Una decisión antes de pintar la portada, la ficha o la sala. El lápiz o
+   ratón de una tablet puede aparecer como puntero fino. iPadOS también
+   puede identificarse como Mac. Si hay dudas, mantenemos el acceso 2D. #}
+<script>
+(function () {
+    const tactil = /Android|iPhone|iPad|iPod|Mobile|Tablet|Silk\//i.test(navigator.userAgent)
+        || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+        || (navigator.userAgentData && navigator.userAgentData.mobile);
+    if (!tactil && window.matchMedia && matchMedia("(pointer: fine)").matches
+        && !matchMedia("(pointer: coarse)").matches) {
+        document.documentElement.classList.add("escritorio");
+    }
+})();
+</script>
