@@ -2,7 +2,7 @@ import { createScene } from "./scene.js?v=4";
 
 // Marca de build: sirve para comprobar en la consola del navegador que se está
 // cargando la versión NUEVA del visor y no una cacheada. Súbela al desplegar.
-console.log("[gallery] visor build v11");
+console.log("[gallery] visor build v12");
 
 const calle = document.getElementById("marbella");
 const canvas = document.getElementById("renderCanvas");
@@ -31,7 +31,7 @@ function leerDatos() {
 const datos = leerDatos();
 
 async function cargarPaseo() {
-    return (await import("../../marbella/calle.js?v=2")).paseo;
+    return (await import("../../marbella/calle.js?v=3")).paseo;
 }
 
 if (calle && (typeof BABYLON === "undefined" || !BABYLON.Engine.isSupported())) {

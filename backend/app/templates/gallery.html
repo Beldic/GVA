@@ -206,7 +206,7 @@
     if (document.documentElement.classList.contains('escritorio')) {
         // main.js conserva la alternativa 2D si no hay WebGL o falla la CDN.
         const motor = document.createElement('script');
-        motor.onload = motor.onerror = () => import("{{ url_for('static', filename='js/gallery/main.js', v=11) }}");
+        motor.onload = motor.onerror = () => import("{{ url_for('static', filename='js/gallery/main.js', v=12) }}");
         motor.src = 'https://cdn.babylonjs.com/babylon.js';
         document.head.appendChild(motor);
     }

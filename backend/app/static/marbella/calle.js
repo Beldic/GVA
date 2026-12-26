@@ -250,19 +250,27 @@ export function paseo(raiz, alAbrir, alCruzar) {
         orilla();
         if (fundirMusica) fundirMusica(suave(cruce));
     }
-    function rotulo() {
-        sonido.setAttribute('aria-pressed', String(!silencio));
-        sonido.title = silencio ? 'Activar sonido' : 'Silenciar sonido';
+    // El silencio elegido se recuerda, pero solo el reproductor sabe si suena.
+    function rotulo(fallo = false) {
+        const activo = !mar.paused && !mar.error && !fallo;
+        sonido.setAttribute('aria-pressed', String(activo));
+        sonido.title = activo ? 'Silenciar el mar'
+            : fallo ? 'Reintentar el sonido del mar' : 'Activar el sonido del mar';
     }
     function escucharMar() {
         if (silencio || entrando || !visible || document.hidden) return;
         volumen();
-        if (mar.paused) mar.play().catch(rotulo);
+        if (mar.error) mar.load();
+        if (mar.paused) mar.play().catch(error => {
+            if (error.name !== 'AbortError' && mar.paused) rotulo(true);
+        });
     }
     rotulo();
+    escuchar(mar, 'playing', () => rotulo());
+    escuchar(mar, 'pause', () => rotulo());
+    escuchar(mar, 'error', () => rotulo(true));
     escuchar(sonido, 'click', () => {
-        silencio = !silencio;
-        rotulo();
+        silencio = !mar.paused && !mar.error;
         if (silencio) mar.pause();
         else escucharMar();
         try { sessionStorage.setItem('marbella-mudo', silencio ? '1' : '0'); } catch {}

@@ -141,7 +141,7 @@
 <script type="module">
     const calle = document.getElementById('marbella');
     if (calle) {
-        const { paseo } = await import("{{ url_for('static', filename='marbella/calle.js', v=2) }}");
+        const { paseo } = await import("{{ url_for('static', filename='marbella/calle.js', v=3) }}");
         paseo(calle);
     }
 </script>
