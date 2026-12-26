@@ -2,7 +2,7 @@ import { createScene } from "./scene.js?v=4";
 
 // Marca de build: sirve para comprobar en la consola del navegador que se está
 // cargando la versión NUEVA del visor y no una cacheada. Súbela al desplegar.
-console.log("[gallery] visor build v9");
+console.log("[gallery] visor build v8");
 
 const canvas = document.getElementById("renderCanvas");
 const doorLayer = document.getElementById("door-layer");
@@ -66,7 +66,6 @@ if (esSoloTactil()) {
     });
 
     let entrado = false; // se han abierto las puertas y empezó la visita
-    let abriendo = false;
     let saliendo = false; // animación de salida en curso
 
     const bloquearPuntero = () => {
@@ -111,40 +110,11 @@ if (esSoloTactil()) {
         onExit: salirPorLaPuerta,
         onObraVista: notificarObraVista,
     });
-    const calle = document.getElementById("marbella");
-    if (calle) {
-        // No mover la cámara de la sala ni activar su puerta desde el exterior.
-        scene.activeCamera.detachControl();
-        try {
-            const { paseo } = await import("../../marbella/calle.js?v=1");
-            const hud = document.getElementById("hud-top");
-            paseo(calle, (conSonido) => {
-                abriendo = true;
-                const chk = document.getElementById("chk-musica");
-                if (chk) chk.checked = conSonido;
-                const audio = document.getElementById("hilo-musical");
-                if (!audio) return;
-                const nivel = audio.volume;
-                audio.volume = 0;
-                window.__hiloMusical?.iniciar(conSonido);
-                return progreso => { audio.volume = nivel * progreso; };
-            }, () => {
-                if (hud) hud.inert = false;
-                instrucciones.classList.remove("is-hidden");
-                comenzarBtn.focus();
-            });
-            if (hud) hud.inert = true;
-            doorLayer.inert = true;
-            doorLayer.classList.add("is-gone");
-        } catch (error) {
-            calle.hidden = true;
-            console.warn("[gallery] Se usará la puerta clásica.", error);
-        }
-    }
     engine.runRenderLoop(() => scene.render());
     window.addEventListener("resize", () => engine.resize());
 
     // ---- Entrada: abrir las puertas y revelar la sala ----
+    let abriendo = false;
     const abrirPuertas = () => {
         if (abriendo || saliendo) return;
         abriendo = true;
@@ -168,7 +138,6 @@ if (esSoloTactil()) {
     const comenzarVisita = () => {
         if (entrado || saliendo) return;
         entrado = true;
-        if (calle) scene.activeCamera.attachControl(canvas, true);
         if (instrucciones) instrucciones.classList.add("is-hidden");
         const chk = document.getElementById("chk-musica");
         if (window.__hiloMusical) window.__hiloMusical.iniciar(!chk || chk.checked);
@@ -180,7 +149,7 @@ if (esSoloTactil()) {
     const frame = doorLayer && doorLayer.querySelector(".door-frame");
     if (frame) frame.addEventListener("click", abrirPuertas);
     window.addEventListener("keydown", (e) => {
-        if (e.key !== "Enter" || entrado || (calle && !calle.hidden) || e.defaultPrevented) return;
+        if (e.key !== "Enter" || entrado) return;
         if (!abriendo) {
             abrirPuertas();
         } else if (instrucciones && !instrucciones.classList.contains("is-hidden")) {
