@@ -303,6 +303,7 @@ export function paseo(raiz, alAbrir, alCruzar) {
     }
     function ajustar() {
         const {clientWidth:w, clientHeight:h} = vista;
+        if (!w || !h) return; // El catálogo puede ser la vista inicial.
         focal = Math.max(w / 1.60, h * 1.14);
         origen = Math.min(158, Math.max(0, 829 - w / focal * 510));
         vista.style.setProperty('--f', focal + 'px');
@@ -358,7 +359,6 @@ export function paseo(raiz, alAbrir, alCruzar) {
     function abrir(ev) {
         ev.preventDefault();
         if (entrando) return;
-        if (!alCruzar) raiz.scrollIntoView({block:'start', behavior:'instant'});
         escucharMar();
         entrando = true;
         raiz.classList.add('cruzando');
@@ -381,9 +381,8 @@ export function paseo(raiz, alAbrir, alCruzar) {
                 } else {
                     const lista = document.getElementById('exposiciones');
                     if (lista) {
-                        // Guardar la posición de la puerta antes de desplazar la vista.
-                        if (location.hash !== '#exposiciones') history.pushState(null,'','#exposiciones');
-                        lista.scrollIntoView({behavior:'instant'});
+                        // El fragmento activa la vista del catálogo y conserva el historial.
+                        location.hash = lista.id;
                         lista.focus({preventScroll:true});
                     } else {
                         // Si el visor 3D no está disponible, entrar en la sala 2D.
@@ -408,7 +407,7 @@ export function paseo(raiz, alAbrir, alCruzar) {
         if (!ev.defaultPrevented && !entrando && !ev.target.closest('.calle-frente')) pasear();
     });
     escuchar(window,'keydown', ev => {
-        if (entrando || !visible || ev.altKey || ev.metaKey || ev.ctrlKey || ev.defaultPrevented) return;
+        if (entrando || !visible || !raiz.offsetHeight || ev.altKey || ev.metaKey || ev.ctrlKey || ev.defaultPrevented) return;
         if (ev.key === 'Enter' && !ev.target.closest?.('button,a')) return abrir(ev);
         const sentido = {ArrowUp:1,ArrowLeft:1,KeyW:1,KeyA:1,ArrowDown:-1,ArrowRight:-1,KeyS:-1,KeyD:-1}[ev.code];
         if (!sentido) return;
@@ -427,8 +426,10 @@ export function paseo(raiz, alAbrir, alCruzar) {
 
     if (!alCruzar) {
         escuchar(window, 'hashchange', ev => {
-            if (new URL(ev.oldURL).hash === '#exposiciones' && !location.hash) {
-                raiz.scrollIntoView({block:'start', behavior:'instant'});
+            if (location.hash === '#exposiciones') {
+                mar.pause();
+            } else if (new URL(ev.oldURL).hash === '#exposiciones') {
+                ajustar();
                 buscar('.calle-entrar').focus({preventScroll:true});
             }
         });

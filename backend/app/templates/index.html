@@ -10,32 +10,22 @@
 
 {% block head %}
 {% include "_dispositivo.html" %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/portal.css', v=3) }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/portal.css', v=4) }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/fachada.css', v=1) }}">
 {% endblock %}
 
 {% block body_class %}portal-page{% endblock %}
 
 {% block content %}
-{# El contenido de un template no pide imágenes, audio ni estilos hasta insertarlo. #}
-<template id="paseo-pc">
-    <link rel="stylesheet" href="{{ url_for('static', filename='marbella/calle.css', v=2) }}">
-    {% set muestra = false %}
-    {% include "_marbella.html" %}
-</template>
-{% include "_fachada.html" %}
-<script>
-    const plantilla = document.getElementById('paseo-pc');
-    if (document.documentElement.classList.contains('escritorio')) {
-        document.querySelector('.fachada').replaceWith(plantilla.content);
-    }
-    plantilla.remove();
-</script>
 <div class="portal-glow" aria-hidden="true"></div>
 
-<div class="portal-catalogo">
+{# :target muestra una sola vista, incluso con enlaces directos o sin JavaScript. #}
+<main class="portal-catalogo" id="exposiciones" tabindex="-1">
 {% include "_nocturno.html" %}
-<main class="portal" id="exposiciones" tabindex="-1">
+<div class="portal">
+    <a class="portal-volver" href="#entrada" aria-label="Volver a la entrada">
+        <span aria-hidden="true">←</span> Entrada
+    </a>
     <header class="portal-hero">
         <span class="portal-emblem" aria-hidden="true">
             <img src="{{ url_for('static', filename='img/logoF-256.png') }}" alt="">
@@ -125,7 +115,24 @@
     <footer class="portal-footer">
         Galería Virtual v1.0 <span class="portal-footer-sep" aria-hidden="true">|</span> J.C.&thinsp;Sobrepere
     </footer>
+</div>
 </main>
+
+<div id="entrada">
+{# El contenido de un template no pide imágenes, audio ni estilos hasta insertarlo. #}
+<template id="paseo-pc">
+    <link rel="stylesheet" href="{{ url_for('static', filename='marbella/calle.css', v=2) }}">
+    {% set muestra = false %}
+    {% include "_marbella.html" %}
+</template>
+{% include "_fachada.html" %}
+<script>
+    const plantilla = document.getElementById('paseo-pc');
+    if (document.documentElement.classList.contains('escritorio')) {
+        document.querySelector('.fachada').replaceWith(plantilla.content);
+    }
+    plantilla.remove();
+</script>
 </div>
 {% endblock %}
 
@@ -134,14 +141,14 @@
     // Las tablets antiguas pueden abrir la puerta sin soporte de módulos.
     if (document.querySelector('.fachada')) {
         const inicio = document.createElement('script');
-        inicio.src = "{{ url_for('static', filename='js/fachada.js', v=1) }}";
+        inicio.src = "{{ url_for('static', filename='js/fachada.js', v=2) }}";
         document.head.appendChild(inicio);
     }
 </script>
 <script type="module">
     const calle = document.getElementById('marbella');
     if (calle) {
-        const { paseo } = await import("{{ url_for('static', filename='marbella/calle.js', v=3) }}");
+        const { paseo } = await import("{{ url_for('static', filename='marbella/calle.js', v=4) }}");
         paseo(calle);
     }
 </script>

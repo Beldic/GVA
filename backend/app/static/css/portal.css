@@ -10,6 +10,40 @@
     min-height: 100dvh;
 }
 
+/* La puerta y el catálogo se alternan sin apilar dos pantallas. */
+.portal-catalogo:not(:target),
+.portal-catalogo:target ~ #entrada {
+    display: none;
+}
+.portal-catalogo:focus { outline: none; }
+#entrada {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+#entrada .fachada { min-height: 100%; }
+@media (orientation: portrait) {
+    #entrada .fachada-foto {
+        max-width: min(100%, 94vh, 1100px, max(120px, (100dvh - 154px - 2 * var(--separacion)) * 1.458));
+    }
+}
+.portal-volver {
+    position: absolute;
+    top: max(8px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    display: inline-flex;
+    align-items: center;
+    gap: .45em;
+    min-height: 44px;
+    color: var(--color-tech-soft);
+    text-decoration: none;
+    font-size: .9rem;
+}
+.portal-volver:hover, .portal-volver:focus-visible {
+    color: var(--color-white);
+    text-decoration: underline;
+}
+
 /* Fondo animado de olas (Vanta.js). Queda tras todo el contenido. */
 .vanta-bg {
     position: fixed;

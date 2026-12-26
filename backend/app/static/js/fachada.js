@@ -9,15 +9,13 @@
         if (evento && evento.target !== fachada) return;
         clearTimeout(espera);
         fachada.removeEventListener('transitionend', entrar);
-        if (location.hash !== puerta.hash) history.pushState(null, '', puerta.hash);
-        catalogo.scrollIntoView({ behavior: 'auto' });
+        location.hash = puerta.hash;
         catalogo.focus({ preventScroll: true });
         fachada.classList.remove('abriendo');
     }
 
     window.addEventListener('hashchange', function (evento) {
-        if (new URL(evento.oldURL).hash === puerta.hash && !location.hash) {
-            fachada.scrollIntoView({ behavior: 'auto' });
+        if (new URL(evento.oldURL).hash === puerta.hash && location.hash !== puerta.hash) {
             puerta.focus({ preventScroll: true });
         }
     });
