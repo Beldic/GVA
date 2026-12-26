@@ -1,0 +1,121 @@
+{# El jazmín, la reja y la luna quedan detrás del catálogo. #}
+<div class="portal-patio" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute;overflow:hidden">
+    <defs>
+      <radialGradient id="nocturno-halo">
+        <stop stop-color="#b6eaff" stop-opacity=".42"/>
+        <stop offset="1" stop-color="#8cbde3" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="nocturno-sombra" x1="0%" x2="95%" y1="0%" y2="0%">
+        <stop stop-color="white"/>
+        <stop offset="1" stop-color="black"/>
+      </linearGradient>
+      <linearGradient id="nocturno-sombra2" x1="0%" x2="0%" y1="67%" y2="100%">
+        <stop stop-color="white"/>
+        <stop offset="1" stop-color="black"/>
+      </linearGradient>
+      <mask id="nocturno-funde">
+        <rect width="360" height="850" fill="url(#nocturno-sombra)"/>
+      </mask>
+      <mask id="nocturno-baja">
+        <rect width="360" height="850" fill="url(#nocturno-sombra2)"/>
+      </mask>
+      <g id="nocturno-jazmin" fill="#dbeeff">
+        <path transform="rotate(0)" d="M0 0C-5 -3 -12 -15 -3 -20Q3 -20 2 -12Q6 -4 0 0"/>
+        <path transform="rotate(72)" d="M0 0C-5 -3 -12 -15 -3 -20Q3 -20 2 -12Q6 -4 0 0"/>
+        <path transform="rotate(144)" d="M0 0C-5 -3 -12 -15 -3 -20Q3 -20 2 -12Q6 -4 0 0"/>
+        <path transform="rotate(216)" d="M0 0C-5 -3 -12 -15 -3 -20Q3 -20 2 -12Q6 -4 0 0"/>
+        <path transform="rotate(288)" d="M0 0C-5 -3 -12 -15 -3 -20Q3 -20 2 -12Q6 -4 0 0"/>
+        <circle r="2" fill="#5b8db9"/>
+      </g>
+      <path id="nocturno-hoja" d="M0 0Q-16 -23 2 -42C2 -29 20 -22 0 0M0 -3Q2 -17 0 -29Q0 -11 0 -3" fill="#83bbe0" fill-rule="evenodd"/>
+      <g id="nocturno-hierro" fill="none" stroke="#abdafa" stroke-linejoin="round" stroke-width="2">
+        <path d="M0 0V830 M50 0V830 M0 75C18 51 20 100 8 91C3 85 10 82 10 86M50 75C32 51 30 100 42 91C47 85 40 82 40 86"/>
+        <path d="M0 392Q0 360 25 348Q50 360 50 392M25 348C26 323 -6 319 6 300Q19 289 21 304C21 310 14 310 14 306M25 348C24 323 56 319 44 300Q31 289 29 304C29 310 36 310 36 306"/>
+        <path d="M25 367C21 391 2 392 0 407C2 422 21 423 25 447C29 423 48 422 50 407C48 392 29 391 25 367Z"/>
+        <path d="M25 392L31 407L25 422L19 407Z" fill="#a2cde9"/>
+        <path d="M0 423C0 460 25 453 25 477C25 495 0 495 0 524 M50 423C50 460 25 453 25 477C25 495 50 495 50 524M0 606Q25 646 50 606"/>
+      </g>
+      <g id="nocturno-cancel" mask="url(#nocturno-baja)">
+        <g mask="url(#nocturno-funde)">
+          <path d="M-10 279H355M-10 286H355M-10 534H355M-10 541H355" stroke="#bddff6" stroke-width="3"/>
+          <use href="#nocturno-hierro" x="-19"/>
+          <use href="#nocturno-hierro" x="31"/>
+          <use href="#nocturno-hierro" x="81"/>
+          <use href="#nocturno-hierro" x="131"/>
+          <use href="#nocturno-hierro" x="181"/>
+          <use href="#nocturno-hierro" x="231"/>
+          <use href="#nocturno-hierro" x="281"/>
+          <use href="#nocturno-hierro" x="331"/>
+        </g>
+      </g>
+      <g id="nocturno-guia">
+        <path d="M-8 52Q35 72 57 112C92 150 102 132 140 156C171 175 170 227 225 228Q249 229 263 249M57 112C87 164 30 212 66 284M44 94Q104 101 138 67T221 33M155 168Q144 200 164 222M96 101Q101 71 77 53M67 146Q95 176 98 215M13 68Q30 100 18 153M53 236Q30 250 31 290" stroke="#bce2ef" fill="none" stroke-width="1.8"/>
+        <use href="#nocturno-hoja" transform="translate(17 72) rotate(-18) scale(0.9)"/>
+        <use href="#nocturno-hoja" transform="translate(24 107) rotate(48) scale(0.67)"/>
+        <use href="#nocturno-hoja" transform="translate(49 100) rotate(-25) scale(0.9)"/>
+        <use href="#nocturno-hoja" transform="translate(74 96) rotate(23) scale(0.82)"/>
+        <use href="#nocturno-hoja" transform="translate(91 92) rotate(63) scale(0.66)"/>
+        <use href="#nocturno-hoja" transform="translate(91 81) rotate(-20) scale(0.52)"/>
+        <use href="#nocturno-hoja" transform="translate(131 73) rotate(-31) scale(0.65)"/>
+        <use href="#nocturno-hoja" transform="translate(156 53) rotate(-16) scale(0.6)"/>
+        <use href="#nocturno-hoja" transform="translate(169 44) rotate(55) scale(0.6)"/>
+        <use href="#nocturno-hoja" transform="translate(105 143) rotate(60) scale(0.75)"/>
+        <use href="#nocturno-hoja" transform="translate(115 147) rotate(107) scale(0.71)"/>
+        <use href="#nocturno-hoja" transform="translate(145 157) rotate(48) scale(0.8)"/>
+        <use href="#nocturno-hoja" transform="translate(161 175) rotate(79) scale(0.79)"/>
+        <use href="#nocturno-hoja" transform="translate(178 202) rotate(4) scale(0.72)"/>
+        <use href="#nocturno-hoja" transform="translate(199 221) rotate(150) scale(0.75)"/>
+        <use href="#nocturno-hoja" transform="translate(222 227) rotate(75) scale(0.5)"/>
+        <use href="#nocturno-hoja" transform="translate(230 228) rotate(15) scale(0.45)"/>
+        <use href="#nocturno-hoja" transform="translate(153 188) rotate(220) scale(0.72)"/>
+        <use href="#nocturno-hoja" transform="translate(65 150) rotate(151) scale(0.9)"/>
+        <use href="#nocturno-hoja" transform="translate(69 138) rotate(209) scale(0.87)"/>
+        <use href="#nocturno-hoja" transform="translate(61 177) rotate(49) scale(0.55)"/>
+        <use href="#nocturno-hoja" transform="translate(54 225) rotate(129) scale(0.84)"/>
+        <use href="#nocturno-hoja" transform="translate(55 247) rotate(-155) scale(0.68)"/>
+        <use href="#nocturno-hoja" transform="translate(32 271) rotate(-107) scale(0.54)"/>
+        <use href="#nocturno-hoja" transform="translate(88 180) rotate(102) scale(0.69)"/>
+        <use href="#nocturno-hoja" transform="translate(91 188) rotate(173) scale(0.61)"/>
+        <use href="#nocturno-hoja" transform="translate(27 86) rotate(-66) scale(0.82)"/>
+        <use href="#nocturno-jazmin" transform="translate(78 53) rotate(33) scale(0.6)"/>
+        <use href="#nocturno-jazmin" transform="translate(94 66) rotate(8) scale(0.42)"/>
+        <use href="#nocturno-jazmin" transform="translate(199 38) rotate(25) scale(0.5)"/>
+        <use href="#nocturno-jazmin" transform="translate(217 27) rotate(42) scale(0.35)"/>
+        <use href="#nocturno-jazmin" transform="translate(163 220) rotate(10) scale(0.65)"/>
+        <use href="#nocturno-jazmin" transform="translate(176 217) rotate(44) scale(0.4)"/>
+        <use href="#nocturno-jazmin" transform="translate(155 207) rotate(14) scale(0.32)"/>
+        <use href="#nocturno-jazmin" transform="translate(265 251) rotate(33) scale(0.45)"/>
+        <use href="#nocturno-jazmin" transform="translate(250 248) rotate(83) scale(0.35)"/>
+        <use href="#nocturno-jazmin" transform="translate(93 223) rotate(56) scale(0.63)"/>
+        <use href="#nocturno-jazmin" transform="translate(111 215) rotate(34) scale(0.4)"/>
+        <use href="#nocturno-jazmin" transform="translate(32 286) rotate(0) scale(0.68)"/>
+        <use href="#nocturno-jazmin" transform="translate(44 300) rotate(65) scale(0.4)"/>
+        <use href="#nocturno-jazmin" transform="translate(65 284) rotate(22) scale(0.5)"/>
+        <use href="#nocturno-jazmin" transform="translate(15 155) rotate(48) scale(0.77)"/>
+        <use href="#nocturno-jazmin" transform="translate(30 148) rotate(5) scale(0.42)"/>
+        <use href="#nocturno-jazmin" transform="translate(8 138) rotate(61) scale(0.38)"/>
+      </g>
+    </defs>
+  </svg>
+  <div class="noche-lado izq">
+    <svg viewBox="0 0 360 795">
+      <use class="sombra-reja" href="#nocturno-cancel" y="-89"/>
+      <g class="luna" transform="translate(145 113)">
+        <circle r="111" fill="url(#nocturno-halo)"/>
+        <path d="M-10 -25A27 27 0 1 0 26 9A24 24 0 0 1 -10 -25" fill="#dcecf4" transform="rotate(-16)"/>
+      </g>
+      <g class="flores-noche">
+        <use href="#nocturno-guia" transform="translate(-65 620) rotate(-21) scale(1.05 -1.05)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="noche-lado der">
+    <svg viewBox="0 0 360 795">
+      <use class="sombra-reja" href="#nocturno-cancel" y="-125"/>
+      <g class="flores-noche">
+        <use href="#nocturno-guia" transform="translate(-12 -34) scale(1.1)"/>
+      </g>
+    </svg>
+  </div>
+</div>

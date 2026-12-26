@@ -2,7 +2,8 @@
    Reutiliza los tokens de :root definidos en main.css (paleta navy + acento
    cian tecnológico, tipografía Space Grotesk). */
 
-.portal-page {
+.portal-page,
+.portal-catalogo {
     background:
         radial-gradient(1200px 600px at 50% -10%, rgba(56, 189, 248, 0.10), transparent 60%),
         linear-gradient(180deg, var(--color-deep) 0%, #071a34 100%);
@@ -89,7 +90,7 @@
 /* ---- Rejilla de cards ---------------------------------------------------- */
 .portal-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(288px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 288px), 1fr));
     gap: clamp(1.1rem, 2.5vw, 1.75rem);
 }
 
@@ -366,4 +367,58 @@
     .gcard-cta-arrow { transition: none; }
     .gcard:hover,
     .gcard:focus-within { transform: none; }
+}
+
+/* Nocturno. La escena comienza al pie de la puerta, solo en el catálogo. */
+.portal-catalogo {
+    position: relative;
+    isolation: isolate;
+}
+
+.portal-patio {
+    --intensidad: .06;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+.portal-patio .noche-lado {
+    position: absolute;
+    top: 0;
+    width: min(34vw, 580px);
+    height: min(75vw, 1210px);
+}
+
+.portal-patio .noche-lado svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.portal-patio .izq { left: 0; }
+.portal-patio .der { right: 0; transform: scaleX(-1); }
+.portal-patio .luna { opacity: calc(var(--intensidad) * 6); }
+.portal-patio .flores-noche { opacity: calc(var(--intensidad) * 2.45); }
+.portal-patio .sombra-reja { opacity: calc(var(--intensidad) * .8); }
+
+/* Evitar que el dibujo se transparente bajo el texto de las tarjetas laterales. */
+.portal-catalogo .gcard:not(:only-child) {
+    background: linear-gradient(#102e57, #091e3c);
+}
+
+@media (max-width: 740px) {
+    .portal-patio .noche-lado { width: 215px; height: 475px; }
+    .portal-patio .izq { left: -43px; }
+    .portal-patio .der { right: -59px; }
+    .portal-patio .sombra-reja { opacity: calc(var(--intensidad) * .48); }
+    .portal-patio .flores-noche { opacity: calc(var(--intensidad) * 1.65); }
+}
+
+@media (max-width: 680px) {
+    .portal-catalogo .gcard { background: linear-gradient(#102e57, #091e3c); }
+    .portal-page .portal-catalogo .portal-grid:has(> :only-child) {
+        grid-template-columns: minmax(0, 350px);
+    }
 }
