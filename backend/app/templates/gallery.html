@@ -6,11 +6,12 @@
 {% block meta %}{% if og %}{% include "_og_expo.html" %}{% endif %}{% endblock %}
 
 {% block head %}
-{% if muestra %}
-<link rel="stylesheet" href="{{ url_for('static', filename='marbella/calle.css', v=1) }}">
-{% endif %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">
+{% if muestra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='marbella/calle.css', v=2) }}">
+{% else %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/door.css') }}">
+{% endif %}
 {% endblock %}
 
 {% block body_class %}gallery-page{% endblock %}
@@ -74,7 +75,9 @@
 {% endif %}
 
 {% if datos %}
-{% if muestra %}{% include "_marbella.html" %}{% endif %}
+{% if muestra %}
+{% include "_marbella.html" %}
+{% else %}
 {# Puerta: transición cinematográfica de entrada y de salida de la galería #}
 <div id="door-layer" class="door-page door-transition">
     <div class="door-glow" aria-hidden="true"></div>
@@ -119,6 +122,8 @@
 
 {# Destello luminoso: transición suave al cruzar la puerta hacia la galería #}
 <div id="door-flash" class="door-flash" aria-hidden="true"></div>
+
+{% endif %}
 
 {# Instrucciones: aparece al cruzar la puerta, antes de tomar los mandos #}
 <div id="instrucciones" class="overlay is-hidden">
@@ -188,7 +193,7 @@
 {% if datos %}
 <script id="gallery-data" type="application/json">{{ datos|tojson }}</script>
 <script src="https://cdn.babylonjs.com/babylon.js"></script>
-<script type="module" src="{{ url_for('static', filename='js/gallery/main.js', v=9) }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/gallery/main.js', v=10) }}"></script>
 <script>
 (function () {
     // En ArteterapIA el gesto de abrir la puerta habilita el audio.

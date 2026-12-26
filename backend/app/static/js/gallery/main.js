@@ -2,8 +2,9 @@ import { createScene } from "./scene.js?v=4";
 
 // Marca de build: sirve para comprobar en la consola del navegador que se está
 // cargando la versión NUEVA del visor y no una cacheada. Súbela al desplegar.
-console.log("[gallery] visor build v9");
+console.log("[gallery] visor build v10");
 
+const calle = document.getElementById("marbella");
 const canvas = document.getElementById("renderCanvas");
 const doorLayer = document.getElementById("door-layer");
 const enterBtn = document.getElementById("enter-btn");
@@ -46,11 +47,30 @@ function esSoloTactil() {
     }
 }
 
+async function cargarPaseo() {
+    return (await import("../../marbella/calle.js?v=2")).paseo;
+}
+
 if (esSoloTactil()) {
     // El aviso ofrece el enlace real al modo 2D (?modo=2d).
+    if (calle) calle.hidden = true;
     if (doorLayer) doorLayer.classList.add("is-gone");
     if (resume) resume.classList.add("is-hidden");
     if (soloEscritorio) soloEscritorio.classList.remove("is-hidden");
+} else if (calle && (typeof BABYLON === "undefined" || !BABYLON.Engine.isSupported())) {
+    // El exterior solo necesita CSS y lienzos 2D. La puerta sigue dando
+    // acceso a las obras incluso cuando el navegador no ofrece WebGL.
+    const enlace = calle.querySelector(".calle-entrar");
+    enlace.firstChild.textContent = "Entrar en 2D ";
+    calle.querySelector(".calle-2d").hidden = true;
+    document.getElementById("hud-top").inert = true;
+    try {
+        const paseo = await cargarPaseo();
+        paseo(calle);
+    } catch (error) {
+        calle.querySelector(".calle-2d").hidden = false;
+        console.warn("[gallery] Se mantiene el enlace directo al modo 2D.", error);
+    }
 } else if (typeof BABYLON === "undefined") {
     console.error("Babylon.js no se ha cargado.");
 } else if (!datos || !datos.sala) {
@@ -68,6 +88,13 @@ if (esSoloTactil()) {
     let entrado = false; // se han abierto las puertas y empezó la visita
     let abriendo = false;
     let saliendo = false; // animación de salida en curso
+    let cerrarPuerta;
+
+    // Si Atrás recupera la sala justo después de salir, la cámara aún
+    // estaría fuera del umbral y la escena sin controles. Reiniciar esa visita.
+    if (calle) window.addEventListener("pageshow", (evento) => {
+        if (evento.persisted && saliendo) window.location.reload();
+    });
 
     const bloquearPuntero = () => {
         window.setTimeout(() => {
@@ -81,6 +108,12 @@ if (esSoloTactil()) {
         saliendo = true;
         if (resume) resume.classList.add("is-hidden");
         if (document.pointerLockElement) document.exitPointerLock();
+        if (cerrarPuerta) {
+            scene.activeCamera.detachControl();
+            if (instrucciones) instrucciones.classList.add("is-hidden");
+            cerrarPuerta(() => { window.location.href = portalUrl; });
+            return;
+        }
         if (!doorLayer) {
             window.location.href = portalUrl;
             return;
@@ -111,14 +144,13 @@ if (esSoloTactil()) {
         onExit: salirPorLaPuerta,
         onObraVista: notificarObraVista,
     });
-    const calle = document.getElementById("marbella");
     if (calle) {
         // No mover la cámara de la sala ni activar su puerta desde el exterior.
         scene.activeCamera.detachControl();
         try {
-            const { paseo } = await import("../../marbella/calle.js?v=1");
+            const paseo = await cargarPaseo();
             const hud = document.getElementById("hud-top");
-            paseo(calle, (conSonido) => {
+            cerrarPuerta = paseo(calle, (conSonido) => {
                 abriendo = true;
                 const chk = document.getElementById("chk-musica");
                 if (chk) chk.checked = conSonido;
@@ -134,11 +166,9 @@ if (esSoloTactil()) {
                 comenzarBtn.focus();
             });
             if (hud) hud.inert = true;
-            doorLayer.inert = true;
-            doorLayer.classList.add("is-gone");
         } catch (error) {
-            calle.hidden = true;
-            console.warn("[gallery] Se usará la puerta clásica.", error);
+            calle.classList.remove("en-pie");
+            console.warn("[gallery] Paseo no disponible. Se mantiene el acceso en 2D.", error);
         }
     }
     engine.runRenderLoop(() => scene.render());
@@ -146,7 +176,7 @@ if (esSoloTactil()) {
 
     // ---- Entrada: abrir las puertas y revelar la sala ----
     const abrirPuertas = () => {
-        if (abriendo || saliendo) return;
+        if (!doorLayer || abriendo || saliendo) return;
         abriendo = true;
         doorLayer.classList.add("is-opening");
         // Destello luminoso justo cuando las hojas se abren.
